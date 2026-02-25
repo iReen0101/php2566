@@ -1,0 +1,32 @@
+CREATE OR REPLACE TABLE DEPT (
+   dept_no varchar(2),
+   dept_name varchar(30),
+CONSTRAINT pk_dept PRIMARY KEY (dept_no));
+
+INSERT INTO DEPT VALUES
+('10', 'ACC'),
+('20', 'IT'),
+('30', 'HR'),
+('40', 'MKT');
+
+CREATE OR REPLACE TABLE EMPLOYEES (
+    emp_id     integer AUTO_INCREMENT,
+    firstname  VARCHAR(30),
+    lastname   VARCHAR(30),
+    age        integer(3),
+    hometown   VARCHAR(30),
+    dept_no VARCHAR(2),
+    CONSTRAINT pk_emp PRIMARY KEY(emp_id));
+
+insert into employees (firstname, lastname, age, hometown, dept_no) 
+values 
+('กิตติมา', 'พรหมสอน', 25, 'ตรัง','10'),
+('ขนิษฐา', 'เรืองกระโทก', 27, 'สงขลา','10'),
+('คณิน', 'สุจินต์', 37, 'ตรัง','20'),
+('วิภา', 'โกศล', 24, 'พัทลุง','20'),
+('วีรชัย', 'อาจหาญ', 30, 'พัทลุง','30'),
+('วิภา', 'ทองกี่', 40, 'ชุมพร','30'),
+('พีรพงษ์', 'อรุณสวัสดิ์', 50, 'ชุมพร','30'),
+('สุรศักดิ์', 'สายัณห์', 55, 'ชุมพร','40'),
+('สิริมา', 'สกุลเอี่ยม', 57, 'ตรัง', '40' ),
+('จิตรา','ธนะรุ่ง', 32,'สงขลา', '40');

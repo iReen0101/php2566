@@ -1,0 +1,20 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.0/jquery.min.js"></script>
+<script>
+    var settings = {
+        "url": "http://localhost/php2566/ajax_lab_programs/get_emp.php",
+        "method": "POST",
+        "timeout": 0,
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "data": {
+            "empid": "5"
+        }
+    };
+
+    $.ajax(settings).done(function (
+        
+    ) {
+        console.log(response);
+    });
+</script>

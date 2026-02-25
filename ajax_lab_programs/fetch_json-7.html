@@ -1,0 +1,25 @@
+<script>
+const user = {
+    "name": "John Doe",
+    "age": "23"
+}
+ 
+// Options to be given as parameter 
+// in fetch for making requests
+let options = {
+    method: 'POST',
+    headers: {
+        'Content-Type':'application/json;charset=utf-8'
+    },
+    body: JSON.stringify(user)
+}
+ 
+// Fake api for making post requests
+    fetch("http://dummy.restapiexample.com/api/v1/create",
+    options)
+    .then(response =>response.json())
+    .then(data => {
+        console.log(data)
+    })
+    .catch(error => console.error(error))
+</script>

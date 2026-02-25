@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jQuery get() Demo</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.0/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+    $("button").click(function(){
+        // Get value from input element on the page
+        var numValue = $("#num").val();
+        
+        // Send the input data to the server using get
+		$.ajax({
+				type: "POST",
+				dataType: "JSON",
+				data: { empid : numValue },
+				url: "get_emp.php", 
+				success: function(data) {
+				// Display the returned data in browser
+				for(var i=0;i<data.employee.length;i++){
+					$('#result').append('Employee Detail : <br/>' 
+					+ data.employee[i].empid + '<br/>'
+					+ data.employee[i].fname+ '<br/>'
+					+ data.employee[i].lname+ '<br/>'
+					+ data.employee[i].age+ '<br/>'
+					+ data.employee[i].hometown+ '<br/>'
+					+ data.employee[i].deptno+ '<br/>');
+				}
+			}
+        });
+    });
+});
+</script>
+</head>
+<body>
+    <label>Enter Employee ID: <input type="text" id="num"></label>
+    <button type="button">Show Employee Detail</button>
+    <div id="result"></div>
+</body>
+</html>

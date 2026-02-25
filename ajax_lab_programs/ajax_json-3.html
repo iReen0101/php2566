@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jQuery get() Demo</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.0/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+    $("button").click(function(){
+        // Send the input data to the server using get
+		debugger;
+		$.ajax({
+				type: "GET",
+				dataType: "JSON",
+				url: "get_all_emps.php", 
+				success: function(data) {
+				// Display the returned data in browser
+				
+				for(var i=0;i<data.employee.length;i++){
+					$('#result').append( 
+						data.employee[i].empid +  
+						data.employee[i].fname+ 
+						data.employee[i].lname+ 
+						data.employee[i].age+ 
+						data.employee[i].hometown+ 
+						data.employee[i].deptno+ '<br/>');
+				}
+			}
+        });
+    });
+});
+</script>
+</head>
+<body>
+    <button type="button">Show All Employees Detail</button>
+    <div id="result">Employee Detail : <br></div>
+</body>
+</html>

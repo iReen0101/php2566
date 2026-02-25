@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jQuery get() Demo</title>
+c
+<script>
+$(document).ready(function(){
+    $("button").click(function(){
+        // Get value from input element on the page
+        var numValue = $("#num").val();        
+        // Send the input data to the server using get
+        $.post("get_emp.php", 
+			{ empid: numValue } , 
+			function(data){
+            //$('#result').append(data);
+            // Display the returned data in browser			
+            for(var i=0;i<data.employee.length;i++){
+				$('#result').html('Employee Detail : <br/>' + 
+                data.employee[i].empid + '<br/>'+ 
+                data.employee[i].fname+ '<br/>'+ 
+                data.employee[i].lname+ '<br/>'+ 
+                data.employee[i].age+ '<br/>'+ 
+                data.employee[i].hometown+ '<br/>'+ 
+                data.employee[i].deptno+ '<br/>');
+                //$('#result').text('Employee Detail : <br/>' + data.employee[i].empid + '<br/>'+ data.employee[i].fname+ '<br/>'+ data.employee[i].lname+ '<br/>'+ data.employee[i].age+ '<br/>'+ data.employee[i].hometown+ '<br/>'+ data.employee[i].deptno+ '<br/>');
+                //$('#result').append('Employee Detail : <br/>' + data.employee[i].empid + '<br/>'+ data.employee[i].fname+ '<br/>'+ data.employee[i].lname+ '<br/>'+ data.employee[i].age+ '<br/>'+ data.employee[i].hometown+ '<br/>'+ data.employee[i].deptno+ '<br/>');                
+			}
+        });
+    });
+});
+</script>
+</head>
+<body>
+    <label>Enter Employee ID: <input type="text" id="num"></label>
+    <button type="button">Show Employee Detail</button>
+    <div id="result"></div>
+</body>
+</html>

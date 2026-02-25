@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fetch POST() Demo</title>
+<script>
+function fetchData() {
+    let numValue = document.getElementById("num").value;
+    let output = document.getElementById('result');
+    const data = new URLSearchParams();
+    data.append('empid', numValue);
+    fetch('get_emp.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: data
+    })
+        .then(response => response.json())
+        .then(data => {
+            for(var i=0;i<data.employee.length;i++){
+               output.innerHTML += "ID :" + data.employee[i].empid + "<br />"
+                              + "First Name :" + data.employee[i].fname + "<br />"
+                              + "Last Name :" + data.employee[i].lname + "<br />"
+                              + "Age :" + data.employee[i].age + "<br />"
+                              + "Hometown :" + data.employee[i].hometown + "<br />"
+                              + "Dept :" + data.employee[i].deptno + "<br />";
+            }
+            console.log(data)
+         })
+        .catch(error => console.error(error));
+}
+</script>
+</head>
+<body>
+    <label>Enter Employee ID: <input type="text" id="num"></label>
+    <button type="button" onclick = "fetchData()">Show Employee Detail</button>
+    <div id="result"></div>
+</body>
+</html>

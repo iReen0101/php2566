@@ -1,0 +1,48 @@
+<html>
+<body>
+   <h2>Using the <i> fetch() browser method </i> to fetch data from API</h2>
+   <button onclick = "fetchData()"> Fetch API to get data </button>
+   <table>
+      <thead>
+        <th>ID</th>
+        <th>Fisrt Name</th>
+        <th>Last Name</th>
+        <th>Age</th>
+        <th>Hometown</th>
+        <th>Dept No</th>
+      </thead>
+      <tbody id="output"></tbody>
+    </table>
+   <script>
+      let output = document.getElementById('output');
+      let data_output = "";
+      function fetchData() {
+         fetch('get_all_emps.php')
+         .then(response => response.json())
+         .then(data => {
+            for(var i=0;i<data.employee.length;i++){
+               // data_output += `
+               // <tbody>
+               // <tr>
+               //    <td>${data.employee[i].empid}</td>
+               //    <td>${data.employee[i].fname}</td>
+               //    <td>${data.employee[i].lname}</td>
+               //    <td>${data.employee[i].age}</td>
+               //    <td>${data.employee[i].hometown}</td>
+               //    <td>${data.employee[i].deptno}</td>
+               // </tr>
+               // </tbody>
+               //    `;
+               output.innerHTML += "<tbody></tr><td>" + data.employee[i].empid + "</td>"
+                              + "<td>" + data.employee[i].fname + "</td>"
+                              + "<td>" + data.employee[i].lname + "</td>"
+                              + "<td>" + data.employee[i].age + "</td>"
+                              + "<td>" + data.employee[i].hometown + "</td>"
+                              + "<td>" + data.employee[i].deptno + "</td></tr></tbody>";
+            }
+            // output.innerHTML = data_output;
+         })
+      }
+   </script>
+</body>
+</html>

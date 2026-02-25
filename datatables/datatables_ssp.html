@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Datatables Example using PHP and MySQL</title>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.1/css/dataTables.dataTables.css">
+
+</head>
+
+<body>
+    <h2 style="text-align:center;">Datatables Server-Side Example</h2>
+    <table id="customersTable" class="display" width="100%" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+    </table>
+
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/2.0.1/js/dataTables.js"></script>
+
+    <script type="text/javascript">
+    $(document).ready(function() {
+        $('#customersTable').dataTable({
+            "processing": true,
+            "ajax": "fetch_data.php",
+            "columns": [
+                {data: 'id'},
+                {data: 'name'},
+                {data: 'email'}
+            ]
+        }); 
+    });
+    </script>
+
+</body>
+</html>
